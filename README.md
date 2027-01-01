@@ -15,7 +15,7 @@ Site: https://lidyaftlidya.netlify.app
 - JPG, PNG ve WebP dosyaları çalışır. iPhone'un HEIC dosyalarını önce JPG'ye çevirmen gerekir.
 - Fotoğraf çok büyükse site yavaş açılır. Dosyaların 1 MB'ın altında kalması iyi olur.
 - Bir fotoğrafı değiştirmek için yenisini aynı adla yükle. Yeni dosyanın uzantısı farklıysa eskisini sil.
-- Her kayıt sitenin aylık güncelleme hakkından düşer. Ayda en fazla 20 güncelleme yapılabildiği için fotoğrafları toplu yükleyip tek seferde kaydet.
+- Ayda en fazla 10 değişiklik yapabilirsin, çünkü ücretsiz hesap kullanıyoruz. Her **Commit changes** bir değişiklik sayılır. Bu yüzden fotoğrafları toplu yükleyip tek seferde kaydet. Supabase üzerinden not onaylamak bu sınıra dahil değildir.
 
 ## Ziyaretçi defteri
 
