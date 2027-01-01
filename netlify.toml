@@ -1,0 +1,3 @@
+[build]
+  publish = "."
+  command = "ls photos > /tmp/list.txt && mv /tmp/list.txt photos/list.txt"

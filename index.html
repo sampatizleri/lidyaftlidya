@@ -221,9 +221,31 @@ body{color-scheme:light;overflow-x:clip}
         const busyPhotos = new Set();
         let photoDb = null, photoAssets = null, pickedId = null, removeId = null;
 
+        // Site her yayınlandığında photos/ klasöründeki dosyaların listesi kendiliğinden oluşur (netlify.toml).
+        // Liste okunamazsa yukarıdaki SITE_PHOTOS kullanılır.
+        let sitePhotoFiles = null;
+        async function loadSitePhotos() {
+            const res = await fetch('photos/list.txt', { cache: 'no-cache' });
+            if (!res.ok) return;
+            const files = {};
+            (await res.text()).split('\n').forEach(line => {
+                const m = line.trim().match(/^(.+)\.(jpe?g|png|webp)$/i);
+                if (m) files[m[1].toLowerCase()] = line.trim();
+            });
+            if (!Object.keys(files).length) return;
+            sitePhotoFiles = files;
+            renderPhotoCards();
+        }
+
         function photoSrc(item) {
             const id = photoMap[item.id];
-            return id ? '/_blob/' + encodeURIComponent(id) : (item.img || (SITE_PHOTOS.includes(item.id) ? 'photos/' + item.id + '.jpg' : ''));
+            if (id) return '/_blob/' + encodeURIComponent(id);
+            if (item.img) return item.img;
+            if (sitePhotoFiles) {
+                const file = sitePhotoFiles[item.id.toLowerCase()];
+                return file ? 'photos/' + encodeURIComponent(file) : '';
+            }
+            return SITE_PHOTOS.includes(item.id) ? 'photos/' + item.id + '.jpg' : '';
         }
 
         function photoControls(item) {
@@ -586,6 +608,7 @@ body{color-scheme:light;overflow-x:clip}
         setExtraFilter('all');
         initGuestbook();
         initPhotos().catch(() => {});
+        loadSitePhotos().catch(() => {});
     </script>
 </body>
 </html>
