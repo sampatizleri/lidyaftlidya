@@ -131,7 +131,8 @@ body{color-scheme:light;overflow-x:clip}
             { id: 'c_oct16', year: '2026', abroad: true,  date: '16 Ekim 2026',     title: 'Manifest Londra Konseri',       venue: 'Wembley Arena, Londra' },
             { id: 'c_nov28', year: '2026', abroad: true,  date: '28–29 Kasım 2026', title: 'Manifest Kıbrıs Konseri',       venue: 'Concorde Aria, Girne, Kıbrıs' },
             { id: 'c_dec12', year: '2026', abroad: true,  date: '12 Aralık 2026',   title: 'Manifest - Düsseldorf 2026',    venue: 'Mitsubishi Electric Halle, Düsseldorf, Almanya' },
-            { id: 'c_dec24', year: '2026', abroad: true,  date: '24 Aralık 2026',   title: 'Manifest Münih Konseri',        venue: 'Münih, Almanya' }
+            { id: 'c_dec24', year: '2026', abroad: true,  date: '24 Aralık 2026',   title: 'Manifest Münih Konseri',        venue: 'Münih, Almanya' },
+            // yeni konser buraya (bu satırın hemen üstüne)
         ];
 
         const songsData = [
@@ -157,7 +158,8 @@ body{color-scheme:light;overflow-x:clip}
             { id: 's20', year: '2026', hasClip: true,  date: '8 Mayıs 2026',    title: 'Hileli (ft. Ajda Pekkan)',        type: 'Düet / Tekli' },
             { id: 's21', year: '2026', hasClip: true,  date: '3 Temmuz 2026',   title: 'Toz Pembe',                       type: 'Tekli' },
             { id: 's22', year: '2026', hasClip: false, date: '24 Temmuz 2026',  title: 'pVg (Live Remix) (ft. Motive, Pango)', type: 'Live Remix Tekli' },
-            { id: 's23', year: '2026', hasClip: true,  date: '9 Ekim 2026',     title: 'TRALALA',                         type: 'İlk İngilizce Tekli' }
+            { id: 's23', year: '2026', hasClip: true,  date: '9 Ekim 2026',     title: 'TRALALA',                         type: 'İlk İngilizce Tekli' },
+            // yeni şarkı buraya (bu satırın hemen üstüne)
         ];
 
         const extrasData = [
@@ -187,7 +189,8 @@ body{color-scheme:light;overflow-x:clip}
             { id: 'e_collab_pango',  sort: '2025-06', date: 'Haziran 2025',  type: 'İşbirliği', title: 'Pango (Zehir & pVg Live Remix)',            venue: 'Müzik İşbirliği — Zehir & Live Remix' },
             { id: 'e_collab_winx',   sort: '2025-10-02', date: '2 Ekim 2025',   type: 'İşbirliği', title: 'Winx Club ("RÜYA" Soundtrack)',             venue: 'Resmi Soundtrack & Marka İşbirliği' },
             { id: 'e_collab_ajda',   sort: '2026-05-08', date: '8 Mayıs 2026',  type: 'İşbirliği', title: 'Ajda Pekkan ("Hileli" Düet)',               venue: 'Özel Düet & Tekli İşbirliği' },
-            { id: 'e_collab_motive', sort: '2026-07-24', date: '24 Temmuz 2026',type: 'İşbirliği', title: 'Motive (pVg Live Remix)',                   venue: 'Müzik İşbirliği — Live Remix' }
+            { id: 'e_collab_motive', sort: '2026-07-24', date: '24 Temmuz 2026',type: 'İşbirliği', title: 'Motive (pVg Live Remix)',                   venue: 'Müzik İşbirliği — Live Remix' },
+            // yeni bilgi buraya (bu satırın hemen üstüne)
         ];
 
         // Ortak ziyaretçi defteri: Supabase projesinin adresi ve "publishable" anahtarı.
@@ -603,6 +606,21 @@ body{color-scheme:light;overflow-x:clip}
 
         document.getElementById('counts').textContent =
             `${concertsData.length} konser ve festival, ${songsData.length} şarkı, ${extrasData.length} ekstra`;
+        // Listeye yeni bir yıl girince o yılın düğmesi kendiliğinden oluşur.
+        function addYearButtons(data, attr, fn) {
+            [...new Set(data.map(d => d.year))].sort().forEach(y => {
+                if (document.querySelector(`[${attr}="${y}"]`)) return;
+                const all = [...document.querySelectorAll(`[${attr}]`)].filter(b => /^\d{4}$/.test(b.getAttribute(attr)));
+                const btn = all[all.length - 1].cloneNode(true);
+                btn.setAttribute(attr, y);
+                btn.textContent = y;
+                btn.removeAttribute('onclick');
+                btn.addEventListener('click', () => fn(y));
+                all[all.length - 1].after(btn);
+            });
+        }
+        addYearButtons(concertsData, 'data-filter', setFilter);
+        addYearButtons(songsData, 'data-song-filter', setSongFilter);
         setFilter('all');
         setSongFilter('all');
         setExtraFilter('all');

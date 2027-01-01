@@ -17,9 +17,53 @@ Site: https://lidyaftlidya.netlify.app
 - Bir fotoğrafı değiştirmek için yenisini aynı adla yükle. Yeni dosyanın uzantısı farklıysa eskisini sil.
 - Ayda en fazla 10 değişiklik yapabilirsin, çünkü ücretsiz hesap kullanıyoruz. Her **Commit changes** bir değişiklik sayılır. Bu yüzden fotoğrafları toplu yükleyip tek seferde kaydet. Supabase üzerinden not onaylamak bu sınıra dahil değildir.
 
+## Yeni şarkı, konser veya bilgi ekleme
+
+1. [index.html](https://github.com/sampatizleri/lidyaftlidya/edit/main/index.html) dosyasını düzenleme modunda aç. (Dosyayı açıp sağ üstteki kalem simgesine de basabilirsin.)
+2. Kodun içine bir kez tıkla, **Cmd + F** (Windows'ta **Ctrl + F**) ile ara: şarkı için `yeni şarkı buraya`, konser için `yeni konser buraya`, diğer bilgiler için `yeni bilgi buraya`.
+3. Aşağıdaki satırlardan uygun olanı kopyala ve bulduğun satırın **hemen üstüne** yapıştır.
+4. Yalnızca tırnak içindeki bilgileri değiştir. Tırnakları, virgülleri ve süslü parantezleri silme.
+5. Sağ üstteki yeşil **Commit changes...** düğmesine bas, açılan pencerede bir daha **Commit changes** de.
+
+**Şarkı**
+
+```
+            { id: 's24', year: '2027', hasClip: true, date: '15 Ocak 2027', title: 'Şarkı Adı', type: 'Tekli' },
+```
+
+Klibi yoksa `true` yerine `false` yaz.
+
+**Konser**
+
+```
+            { id: 'c24', year: '2027', abroad: false, date: '20 Şubat 2027', title: 'Konser Adı', venue: 'Mekân, Şehir' },
+```
+
+Yurt dışındaysa `false` yerine `true` yaz.
+
+**Ekstra (ödül, program, röportaj, film)**
+
+```
+            { id: 'e_yeni1', sort: '2027-01-15', date: '15 Ocak 2027', type: 'Etkinlik', title: 'Başlık', venue: 'Kısa açıklama', url: 'https://...' },
+```
+
+`type` şunlardan biri olmalı: `Etkinlik`, `Konuk Kanal`, `Konuk Konser`, `Film`, `İşbirliği`. Bağlantı yoksa `, url: 'https://...'` bölümünü sil.
+
+**Dikkat et**
+
+- Her kaydın `id` değeri farklı olmalı. Sıradaki şarkı `s24`, ondan sonraki `s25` olur. Konserler de `c24`, `c25` diye devam eder.
+- Fotoğrafın adı `id` ile aynı olmalı. `s24` şarkısının fotoğrafı `s24.jpg` olur.
+- Başlıkta kesme işareti varsa düz olanı (') değil, kıvrık olanı (’) kullan. Düz olanı bütün listeyi bozar.
+- Var olan bir bilgiyi düzeltmek için aynı dosyada adını ara ve tırnak içindeki yazıyı değiştir.
+
 ## Ziyaretçi defteri
 
-Yeni notlar onaylanana kadar sitede görünmez. Onaylamak için [Supabase](https://supabase.com/dashboard/project/bdbchgqunybaguefadza/editor) sayfasında **guestbook** tablosunu aç ve notun **approved** değerini **true** yap.
+Yeni notlar onaylanana kadar sitede görünmez.
+
+1. [Supabase'de guestbook tablosunu](https://supabase.com/dashboard/project/bdbchgqunybaguefadza/editor) aç. Sol menüde **Table Editor**, ardından **guestbook** yazıyor.
+2. **approved** sütununda `FALSE` yazan satırı bul.
+3. Notu yayınlamak için o hücreye çift tıkla ve **TRUE** seç. Not hemen sitede görünür.
+4. Notu silmek için satırın başındaki kutuyu işaretle ve **Delete** düğmesine bas. Silinen not geri gelmez.
 
 ## Konserler
 
